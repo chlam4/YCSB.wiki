@@ -18,7 +18,7 @@ YCSB supports two kinds of tests - inserting data to the database, and running a
 In this fork of YCSB a very basic [time-series workload](https://github.com/chlam4/YCSB/blob/feature-tsdb/core/src/main/java/com/yahoo/ycsb/workloads/TimeSeriesWorkload.java) is defined.  It restricts the loading test to only insert time series data points, and the operation test to only query data points of a metric over a time interval.  In the future, the operation test could be expanded to cover more complicated use cases such as querying multiple metrics in a single operation, temporal aggregation, and combinations among them.  There are a set of properties governing the time series data insertion and querying; see [here](#time-series-workload-properties) for the complete list.
 
 ## YCSB Script
-Both loading and query tests are executed via the "bin/ycsb" script.  This assumes your time-series database already has the corresponding binding interfaces implemented.  To implement such interfaces for a new time-series database, please refer here.
+Both loading and query tests are executed via the "bin/ycsb" script.  This assumes your time-series database already has the corresponding binding interfaces implemented.  To implement such interfaces for a new time-series database, please see [here](#time-series-database-binding-interfaces).
 
 The usage of the ycsb script is as follows.  "bin/ycsb -h" will print out the available commands and databases, as well as a few options at the YCSB test client level that are applicable to all tests and all databases.
 
@@ -96,7 +96,7 @@ Default: MILLISECONDS.  Used in both loading and query tests.
 * `tsdb.query.keyGenerator` The generator used to generate query keys (metric id's).  Currently supported query key generators include "Uniform", "Zipfian" and "ScrambledZipfian". With "Uniform" generator, keys are generated randomly and uniformly over 0 (inclusive) and max metric count (exclusive). With "Zipfian" or "ScrambledZipfian" generator, some keys will be generated more than the others. To understand more about Zipfian distribution is, please read its Wikipedia page.  Default: Uniform.  Used in query tests only.
 * `tsdb.query.keyGenerator.zipfianConstant` The constant that characterizes how much some keys will be generated more than the others. To understand more about it, please read the Wikipedia page.  DefaultL 0.99.  Used in query tests only.
 
-# TSDB Binding Interfaces
+# Time-Series Database Binding Interfaces
 To run tests defined by the time-series database workload, it is required that there exists a binding client that implements a set of interfaces for the target database.  Currently, the following two interfaces are defined and added to DB.java in my fork of YCSB.  To add support for a new time series database, one will need to implement such interfaces.  An example of such a binding (for InfluxDB) can be found here.
 
     /**
