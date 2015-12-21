@@ -1,4 +1,4 @@
-This fork of YCSB aims to add support to benchmark time-series databases.
+This fork of YCSB aims to add support to benchmark performance of time-series databases.
 
 A set of time-series workload has been defined, as well as corresponding binding interfaces that should be implemented by each time-series database to take advantage of those workload tests.
 
@@ -13,9 +13,9 @@ This fork of YCSB adds the following three things on top of the [original YCSB](
 
 # Run Tests
 
-YCSB supports two kinds of tests - inserting data to the database, and running a set of operations against the database.  An operation can be a read, a write, an update or a range scan.  The profile of the set of operations as well as what data to insert and how they are inserted are defined and driven by something called "workload".  While the original YCSB has a set of core workloads for testing key-value stores, a new workload may be desired for special use cases in time series databases.
+YCSB supports two kinds of tests - inserting data to the database, and running a set of operations against the database.  An operation can be a read, a write, an update or a range scan.  The profile of the set of operations as well as what data to insert and how they are inserted are defined and driven by something called "workload".  While the original YCSB has a set of [core workloads](https://github.com/brianfrankcooper/YCSB/wiki/Core-Workloads) for testing key-value stores, a new workload may be desired for special use cases in time series databases.
 
-In this fork of YCSB a very basic time series workload is defined.  It restricts the loading test to only insert time series data points, and the operation test to only query data points of a metric over a time interval.  In the future, the operation test could be expanded to cover more complicated use cases such as querying multiple metrics in a single operation, temporal aggregation, and combinations among them.  There are a set of properties governing the time series data insertion and querying; see here for the complete list.
+In this fork of YCSB a very basic [time-series workload](https://github.com/chlam4/YCSB/blob/feature-tsdb/core/src/main/java/com/yahoo/ycsb/workloads/TimeSeriesWorkload.java) is defined.  It restricts the loading test to only insert time series data points, and the operation test to only query data points of a metric over a time interval.  In the future, the operation test could be expanded to cover more complicated use cases such as querying multiple metrics in a single operation, temporal aggregation, and combinations among them.  There are a set of properties governing the time series data insertion and querying; see [here](#Time-Series Workload Properties) for the complete list.
 
 ## YCSB Script
 Both loading and query tests are executed via the "bin/ycsb" script.  This assumes your time-series database already has the corresponding binding interfaces implemented.  To implement such interfaces for a new time-series database, please refer here.
