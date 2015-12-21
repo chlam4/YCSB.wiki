@@ -9,7 +9,7 @@ A set of time-series workload has been defined, as well as corresponding binding
 This fork of YCSB adds the following three things on top of the [original YCSB](https://github.com/brianfrankcooper/YCSB):
 * A workload defined for testing time series databases.
 * The corresponding binding interfaces that should be implemented by a time series database client to conduct tests with above workload.
-* A binding for [InfluxDB](https://influxdb.com/).
+* A [binding](https://github.com/chlam4/YCSB/wiki/InfluxDB-Binding) for [InfluxDB](https://influxdb.com/).
 
 # Run Tests
 
@@ -29,7 +29,7 @@ A loading test for time-series databases is to insert data points into the datab
 
     ./bin/ycsb load influxdb -P workloads/tsworkload -s -threads 2 -p tsdb.measurement.count=1000000 -p influxdb.batchsize=10000
 
-Here is a description of each component in the above command.  For the complete list of YCSB properties, run "bin/ycsb -h".  For the complete list of the time-series database workload properties, see [here](#time-series-workload-properties).  For the complete list of the InfluxDB properties, see here.
+Here is a description of each component in the above command.  For the complete list of YCSB properties, run `bin/ycsb -h`.  For the complete list of the time-series database workload properties, see [here](#time-series-workload-properties).  For the complete list of the InfluxDB properties, see [here](https://github.com/chlam4/YCSB/wiki/InfluxDB-Binding#influxdb-binding-properties).
 
 * `./bin/ycsb`: The script to run.  To see all the arguments, try `./bin/ycsb -h`.
 * `load`: The type of the test.  For time-series database tests, "load" means inserting data points.  The other type is "run" - which is to execute queries against the time-series databases.
@@ -93,11 +93,11 @@ Default: MILLISECONDS.  Used in both loading and query tests.
 * `tsdb.query.toTime.refreshInterval` The interval after every of which the from/to times of the queries will be refreshed.  Refreshing the from/to times is to advance those times by the same interval. If the to time of the queries is the default current time, then it will be refreshed to the latest time at every such interval.  This refreshing mechanism is disabled by default or configured as non-positive.  Default: 0.  Used in query tests only.
 
 ### Query key distribution
-* `tsdb.query.keyGenerator` The generator used to generate query keys (metric id's).  Currently supported query key generators include "Uniform", "Zipfian" and "ScrambledZipfian". With "Uniform" generator, keys are generated randomly and uniformly over 0 (inclusive) and max metric count (exclusive). With "Zipfian" or "ScrambledZipfian" generator, some keys will be generated more than the others. To understand more about Zipfian distribution is, please read its Wikipedia page.  Default: Uniform.  Used in query tests only.
-* `tsdb.query.keyGenerator.zipfianConstant` The constant that characterizes how much some keys will be generated more than the others. To understand more about it, please read the Wikipedia page.  DefaultL 0.99.  Used in query tests only.
+* `tsdb.query.keyGenerator` The generator used to generate query keys (metric id's).  Currently supported query key generators include "Uniform", "Zipfian" and "ScrambledZipfian". With "Uniform" generator, keys are generated randomly and uniformly over 0 (inclusive) and max metric count (exclusive). With "Zipfian" or "ScrambledZipfian" generator, some keys will be generated more than the others. To understand more about Zipfian distribution is, please read its [Wikipedia page](https://en.wikipedia.org/wiki/Zipf%27s_law).  Default: Uniform.  Used in query tests only.
+* `tsdb.query.keyGenerator.zipfianConstant` The constant that characterizes how much some keys will be generated more than the others. To understand more about it, please read the [Wikipedia page](https://en.wikipedia.org/wiki/Zipf%27s_law).  DefaultL 0.99.  Used in query tests only.
 
 # Time-Series Database Binding Interfaces
-To run tests defined by the time-series database workload, it is required that there exists a binding client that implements a set of interfaces for the target database.  Currently, the following two interfaces are defined and added to DB.java in my fork of YCSB.  To add support for a new time series database, one will need to implement such interfaces.  An example of such a binding (for InfluxDB) can be found here.
+To run tests defined by the time-series database workload, it is required that there exists a binding client that implements a set of interfaces for the target database.  Currently, the following two interfaces are defined and added to DB.java in my fork of YCSB.  To add support for a new time series database, one will need to implement such interfaces.  An example of such a binding (for InfluxDB) can be found [here](https://github.com/chlam4/YCSB/blob/master/influxdb/src/main/java/com/yahoo/ycsb/db/InfluxDBClient.java).
 
     /**
      * Insert the given time series data points to the database.
