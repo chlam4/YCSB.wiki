@@ -29,30 +29,30 @@ A loading test for time-series databases is to insert data points into the datab
 
     ./bin/ycsb load influxdb -P workloads/tsworkload -s -threads 2 -p tsdb.measurement.count=1000000 -p influxdb.batchsize=10000
 
-Here is a description of each component in the above command.  For the complete list of YCSB properties, run "bin/ycsb -h".  For the complete list of the TSDB workload properties, see here.  For the complete list of the InfluxDB properties, see here.
+Here is a description of each component in the above command.  For the complete list of YCSB properties, run "bin/ycsb -h".  For the complete list of the time-series database workload properties, see [here](#time-series-workload-properties).  For the complete list of the InfluxDB properties, see here.
 
-* './bin/ycsb': The script to run.  To see all the arguments, try "./bin/ycsb -h".
-* 'load': The type of the test.  For time-series database tests, "load" means inserting data points.  The other type is "run" - which is to execute queries against the time-series databases.
-* 'influxdb': The database to be tested.  This is actually a keyword that indicates which database client to be used. Please see the "DATABASES" section in the ycsb script.
-* '-s': Print the status to stderr.  This is a property at the top level in YCSB, applied to all tests and all databases.
-* '-threads 2': Use 2 client threads to execute the tests.  This is a property at the top level in YCSB, applied to all tests and all databases.
-* '-p tsdb.measurement.count=1000000': Insert for 1 million metrics (or time series or measurements in InfluxDB’s term)
+* `./bin/ycsb`: The script to run.  To see all the arguments, try `./bin/ycsb -h`.
+* `load`: The type of the test.  For time-series database tests, "load" means inserting data points.  The other type is "run" - which is to execute queries against the time-series databases.
+* `influxdb`: The database to be tested.  This is actually a keyword that indicates which database client to be used. Please see the "DATABASES" section in the ycsb script.
+* `-s`: Print the status to stderr.  This is a property at the top level in YCSB, applied to all tests and all databases.
+* `-threads 2`: Use 2 client threads to execute the tests.  This is a property at the top level in YCSB, applied to all tests and all databases.
+* `-p tsdb.measurement.count=1000000`: Insert for 1 million metrics (or time series or measurements in InfluxDB’s term)
 This is a property at the time-series database level, applied to all tests driven by the time-series database workload.
-* '-p influxdb.batchsize=10000': Use a batch size of 10,000 to insert data points to InfluxDB.  This is a property only applied to InfluxDB.
+* `-p influxdb.batchsize=10000`: Use a batch size of 10,000 to insert data points to InfluxDB.  This is a property only applied to InfluxDB.
 
 ## Query Tests
-A query test for time-series databases, as currently supported, is to send queries of a single metric to the database and measure the operation rate and the latency of responses.  To execute a query test, one would use the bin/ycsb script with the "run" command.  The following is an example that runs a query test on InfluxDB using the predefined time series workload and with several optional properties:
+A query test for time-series databases, as currently supported, is to send queries of a single metric to the database and measure the operation rate and the latency of responses.  To execute a query test, one would use the `bin/ycsb` script with the "run" command.  The following is an example that runs a query test on InfluxDB using the predefined time series workload and with several optional properties:
 
     ./bin/ycsb run influxdb -P workloads/tsworkload -threads 2 -s -p tsdb.measurement.count=1000000 -p tsdb.query.length=3600 -p tsdb.timeUnit=SECONDS
 
-Here is a description of each component in the above command.  For the complete list of YCSB properties, run "bin/ycsb -h".  For the complete list of the TSDB workload properties, see here.
-* './bin/ycsb': The script to run.  To see all the arguments, try "./bin/ycsb -h".
-* 'run': The type of the test.  For time-series database workload, "run" currently only means querying data points for a single metric, randomly selected among all available metrics for each query.  More sophisticated mix of operations can be developed later to be included in the TSDB workload.
-* 'influxdb': The database to be tested.  This is actually a keyword that indicates which database client to be used. Please see the "DATABASES" section in the ycsb script.
-* '-threads 2': Use 2 client threads to execute the tests.  This is a property at the top level in YCSB, applied to all tests and all databases.
-* '-p tsdb.measurement.count=1000000': Queries are sent to 1 million metrics.  Each query is sent to a single metric, which is randomly picked among all available ones.  This is a property at the workload level, applied to all tests driven by the time-series database workload.
-* '-p tsdb.query.length=3600': Query for a time interval of 3600 time units.  This is a property at the workload level, applied to all query tests driven by the time-series database workload.
-* '-p tsdb.timeUnit=SECONDS': The time unit applied on the query parameters.  This is a property at the workload level, applied to all tests driven by the time-series database workload.
+Here is a description of each component in the above command.  For the complete list of YCSB properties, run "bin/ycsb -h".  For the complete list of the time-series database workload properties, see [here](#time-series-workload-properties).
+* `./bin/ycsb`: The script to run.  To see all the arguments, try "./bin/ycsb -h".
+* `run`: The type of the test.  For time-series database workload, "run" currently only means querying data points for a single metric, randomly selected among all available metrics for each query.  More sophisticated mix of operations can be developed later to be included in the TSDB workload.
+* `influxdb`: The database to be tested.  This is actually a keyword that indicates which database client to be used. Please see the "DATABASES" section in the ycsb script.
+* `-threads 2`: Use 2 client threads to execute the tests.  This is a property at the top level in YCSB, applied to all tests and all databases.
+* `-p tsdb.measurement.count=1000000`: Queries are sent to 1 million metrics.  Each query is sent to a single metric, which is randomly picked among all available ones.  This is a property at the workload level, applied to all tests driven by the time-series database workload.
+* `-p tsdb.query.length=3600`: Query for a time interval of 3600 time units.  This is a property at the workload level, applied to all query tests driven by the time-series database workload.
+* `-p tsdb.timeUnit=SECONDS`: The time unit applied on the query parameters.  This is a property at the workload level, applied to all tests driven by the time-series database workload.
 
 ## Time-Series Workload Properties
 
